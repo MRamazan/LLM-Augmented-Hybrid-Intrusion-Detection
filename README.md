@@ -46,13 +46,3 @@ Qwen2.5-32B-Instruct (4-bit NF4, double quant, bfloat16) generates a structured 
 torch · lightgbm · scikit-learn · transformers · bitsandbytes
 accelerate · gradio · plotly · pandas · numpy
 ```
-
-## Key files
-
-```
-notebook.ipynb   — full pipeline (training + LLM layer + dashboard)
-results.json     — final metrics
-vae_model.pt     — VAE weights
-lgbm_classifier.txt  — attack classifier
-lgbm_detector.txt    — binary detector
-```
