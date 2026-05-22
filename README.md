@@ -8,13 +8,13 @@ A three-stage intrusion detection pipeline that detects network attacks, classif
 Raw traffic → [VAE + LightGBM ensemble] → [Multi-class classifier] → [Qwen 2.5 32B] → Gradio SOC dashboard
 ```
 
-**Stage 1 — Anomaly detection**
+**Stage 1 - Anomaly detection**
 VAE trained on normal traffic only (residual blocks, hidden 256/128/64, latent dim 32) combined with a supervised LightGBM binary detector. Scores are weighted [0.35, 0.65] and the decision threshold is optimized for MCC on a held-out validation slice.
 
-**Stage 2 — Attack classification**
+**Stage 2 - Attack classification**
 LightGBM multi-class classifier across 9 attack categories with inverse-frequency sample weights. Minority classes like Worms receive up to 114x the weight of Generic traffic.
 
-**Stage 3 — LLM intelligence layer**
+**Stage 3 - LLM intelligence layer**
 Qwen2.5-32B-Instruct (4-bit NF4, double quant, bfloat16) generates a structured threat intelligence report per alert: executive summary, MITRE ATT&CK mapping, CVSS v3.1 score, indicators of compromise, and a tiered remediation playbook.
 
 ## Results
